@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>כניסת צוות | שולחן הפניות</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/style.css">
+<script type=module src=/js/login.js></script>
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header class="top"><a class="brand" href="/">שולחן הפניות</a><nav id="nav" aria-label="ראשי"><a href="/login">כניסת צוות</a></nav></header>
+<main id="main">
+<div class="narrow"><h1>כניסת צוות</h1>
+<form id="form" novalidate><div id="form-error" class="alert" role="alert" hidden></div>
+<div class="field"><label for="email">מייל</label><input id="email" name="email" type="email" autocomplete="username" required dir="ltr" aria-describedby="email-error"><p class="error" id="email-error"></p></div>
+<div class="field"><label for="password">סיסמה</label><input id="password" name="password" type="password" autocomplete="current-password" required dir="ltr" aria-describedby="password-error"><p class="error" id="password-error"></p></div>
+<button type="submit">כניסה</button></form></div>
+</main>
+<footer><a href="/accessibility">הצהרת נגישות</a><a href="/privacy">פרטיות ועוגיות</a><span>מערכת הדגמה, פרויקט גמר</span></footer>
+</body>
+</html>

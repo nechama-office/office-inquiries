@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>פניות | שולחן הפניות</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/style.css">
+<script type=module src=/js/inquiries.js></script>
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header class="top"><a class="brand" href="/">שולחן הפניות</a><nav id="nav" aria-label="ראשי"></nav></header>
+<main id="main">
+<h1>פניות</h1>
+<div id="page-error" class="alert" role="alert" hidden></div>
+<div class="filters"><div class="field"><label for="f-status">סטטוס</label><select id="f-status"><option value="">הכול</option></select></div>
+<div class="field"><label for="f-category">קטגוריה</label><select id="f-category"><option value="">הכול</option></select></div><p id="count" aria-live="polite"></p></div>
+<div class="scroll" tabindex="0" role="region" aria-label="טבלת פניות"><table><thead><tr><th scope="col">נושא</th><th scope="col">לקוח</th><th scope="col">קטגוריה</th><th scope="col">דחיפות</th><th scope="col">סטטוס</th><th scope="col">מטפלת</th><th scope="col">התקבלה</th></tr></thead><tbody id="rows"></tbody></table></div>
+<dialog id="detail" aria-labelledby="d-title"></dialog>
+</main>
+<footer><a href="/accessibility">הצהרת נגישות</a><a href="/privacy">פרטיות ועוגיות</a><span>מערכת הדגמה, פרויקט גמר</span></footer>
+</body>
+</html>

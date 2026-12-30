@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>לוח בקרה | שולחן הפניות</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/style.css">
+<script type=module src=/js/dashboard.js></script>
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header class="top"><a class="brand" href="/">שולחן הפניות</a><nav id="nav" aria-label="ראשי"></nav></header>
+<main id="main">
+<h1>לוח בקרה</h1>
+<div id="page-error" class="alert" role="alert" hidden></div>
+<dl id="tiles" class="tiles"></dl>
+<div class="charts"><section class="panel"><h2>פניות לפי סטטוס</h2><ul id="by-status" class="bars"></ul></section>
+<section class="panel"><h2>פניות לפי קטגוריה</h2><ul id="by-category" class="bars"></ul></section>
+<section class="panel"><h2>פניות פתוחות לפי מטפלת</h2><ul id="by-user" class="bars"></ul></section></div>
+<h2>יומן פעולות</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="יומן פעולות"><table><thead><tr><th scope="col">מתי</th><th scope="col">פעולה</th><th scope="col">מי</th><th scope="col">פנייה</th><th scope="col">פירוט</th></tr></thead><tbody id="logs"></tbody></table></div>
+</main>
+<footer><a href="/accessibility">הצהרת נגישות</a><a href="/privacy">פרטיות ועוגיות</a><span>מערכת הדגמה, פרויקט גמר</span></footer>
+</body>
+</html>
