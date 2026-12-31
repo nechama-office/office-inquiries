@@ -4,7 +4,8 @@ import http from 'node:http';
 import { createApp } from '../lib/app.js';
 import { fileStore } from '../lib/store.js';
 import { hashPassword } from '../lib/auth.js';
-import { claudeClassifier, classifyByRules, redact } from '../lib/ai.js';
+import { MockLanguageModelV4 } from 'ai/test';
+import { aiClassifier, classifyByRules, redact } from '../lib/ai.js';
 
 const AI = { category: 'billing', priority: 'normal', summary: 'סיכום' };
 const FORM = { name: 'לקוח בדיקה', email: 'a@test.example', phone: '', subject: 'נושא', message: 'הודעה לבדיקה' };
@@ -147,13 +148,17 @@ test('הגבלת קצב בטופס הציבורי', async (t) => {
 });
 
 test('AI: פלט מובנה מאומת ופרטי קשר מוסתרים', async () => {
-  let sent;
-  const fake = (text, stop_reason = 'end_turn') => ({ beta: { messages: { create: async (p) => { sent = p; return { stop_reason, content: [{ type: 'text', text }] }; } } } });
+  const fake = (text, unified = 'stop') => new MockLanguageModelV4({ doGenerate: async () => ({
+    content: [{ type: 'text', text }], finishReason: { unified, raw: unified }, warnings: [],
+    usage: { inputTokens: { total: 1 }, outputTokens: { total: 1 } },
+  }) });
   const input = { subject: 'נושא', message: 'חזרו אליי 050-123-4567 או x@y.example' };
-  assert.deepEqual(await claudeClassifier(fake(JSON.stringify(AI)))(input), AI);
-  assert.ok(!/050|x@y/.test(sent.messages[0].content));
-  await assert.rejects(claudeClassifier(fake('{"category":"hack"}'))(input));
-  await assert.rejects(claudeClassifier(fake('', 'refusal'))(input));
+  const model = fake(JSON.stringify(AI));
+  assert.deepEqual(await aiClassifier(model)(input), AI);
+  const sent = JSON.stringify(model.doGenerateCalls[0].prompt);
+  assert.ok(sent.includes('את ממיינת פניות') && sent.includes('[מספר]') && !/050|x@y/.test(sent));
+  await assert.rejects(aiClassifier(fake('{"category":"hack"}'))(input));
+  await assert.rejects(aiClassifier(fake('', 'content-filter'))(input));
   assert.equal(redact('יש 12 פריטים'), 'יש 12 פריטים');
   assert.equal(classifyByRules({ subject: 'חשבונית', message: '' }).category, 'billing');
 });
