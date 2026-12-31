@@ -54,3 +54,7 @@ alter table users enable row level security;
 alter table clients enable row level security;
 alter table inquiries enable row level security;
 alter table logs enable row level security;
+
+-- הרשאה לשרת בלבד (המפתח הסודי). לגישה ציבורית אין הרשאות בכלל
+grant select, insert, update, delete on users, clients, inquiries, logs to service_role;
+revoke all on users, clients, inquiries, logs from anon, authenticated;
